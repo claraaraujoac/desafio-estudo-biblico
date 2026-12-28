@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Desafio Leitura Bíblica — Paulo para Todos</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            parchment: '#F3EDE4',
+            terracotta: '#B85D3B',
+            'terracotta-dark': '#9A4B2D',
+            sage: '#6B7D65',
+            'sage-light': '#EDF2EB',
+            ink: '#2C3A47',
+            muted: '#64748B',
+            borderwarm: '#E6DFD3'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C3A47;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-editorial {
+      background-color: #FFFFFF;
+      border: 1px solid #E6DFD3;
+      box-shadow: 0 2px 12px rgba(44, 58, 71, 0.04);
+      border-radius: 1rem;
+    }
+
+    .step-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 2px solid #D5C8B8;
+      border-radius: 0.45rem;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .step-check:hover {
+      border-color: #B85D3B;
+    }
+
+    .step-check:checked {
+      background-color: #B85D3B;
+      border-color: #B85D3B;
+    }
+
+    .step-check.sage-check:checked {
+      background-color: #6B7D65;
+      border-color: #6B7D65;
+    }
+
+    .step-check:checked::after {
+      content: '';
+      width: 0.45rem;
+      height: 0.78rem;
+      border: solid #FFFFFF;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(42deg) translate(-1px, -1px);
+      display: block;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28 md:pb-12">
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-borderwarm">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="font-serif text-xl sm:text-2xl font-bold text-ink leading-tight truncate">
+          Desafio Leitura Bíblica
+        </h1>
+        <p class="text-xs sm:text-sm text-muted truncate">
+          Paulo para Todos • 285 Dias • Estudo Individual
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="storage-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-sage-light border border-sage/30 text-sage text-[11px] font-semibold">
+          <span id="storage-status-dot" class="w-2 h-2 rounded-full bg-sage"></span>
+          <span id="storage-status-text">Salvo local</span>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBECE5] border border-[#ECCAB9] text-terracotta text-xs font-semibold">
+          <span>🔥</span>
+          <span id="streak-count">0 dias</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegação Desktop -->
+    <nav class="hidden md:block max-w-3xl mx-auto px-6 pb-2">
+      <div class="flex gap-2">
+        <button type="button" data-tab="progresso" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer">Progresso</button>
+        <button type="button" data-tab="biblioteca" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer">Biblioteca</button>
+        <button type="button" data-tab="notas" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer">Notas</button>
+        <button type="button" data-tab="configuracoes" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer">Config.</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <!-- Banner de Perfil do Leitor -->
+    <div class="card-editorial px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="profile-avatar" class="w-9 h-9 rounded-full bg-terracotta text-white flex items-center justify-center text-xs font-bold ring-2 ring-parchment shrink-0">
+          MC
+        </div>
+        <div class="min-w-0">
+          <p id="profile-name" class="text-sm font-semibold text-ink truncate">Maria Clara</p>
+          <p id="profile-subtitle" class="text-xs text-muted truncate">Estudo Individual • Plano de 285 dias</p>
+        </div>
+      </div>
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-parchment text-ink shrink-0">
+        285 dias
+      </span>
+    </div>
+
+    <!-- Aviso se localStorage estiver bloqueado (ex: iframe/Safari) -->
+    <div id="storage-warning-banner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong class="font-semibold">Atenção:</strong> o armazenamento local está bloqueado ou isolado neste navegador. Exporte seu backup JSON em <strong>Config.</strong> após estudar.
+      </div>
+      <button type="button" onclick="switchTab('configuracoes')" class="px-3 py-1.5 rounded-xl bg-amber-900 text-white text-xs font-semibold shrink-0 cursor-pointer">
+        Abrir Config.
+      </button>
+    </div>
+
+    <!-- ABA 1: PROGRESSO -->
+    <section id="tab-progresso" class="tab-panel fade-in space-y-5">
+      <!-- Visão Geral -->
+      <div class="card-editorial p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-ink flex items-center gap-2">
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+            </svg>
+            Visão Geral
+          </h2>
+          <span id="overview-days-label" class="text-xs font-semibold text-muted">0 de 285 dias</span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-baseline justify-between">
+            <span id="overview-percent" class="text-2xl font-serif font-bold text-terracotta">0%</span>
+            <span id="overview-status-text" class="text-xs font-medium text-sage">Início da jornada</span>
+          </div>
+          <div class="w-full h-3 bg-parchment rounded-full overflow-hidden">
+            <div id="overview-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <div class="rounded-xl bg-cream border border-borderwarm p-3">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-muted">Dia Atual</p>
+            <p id="overview-day" class="text-base font-bold text-ink mt-0.5">1 / 285</p>
+            <p id="overview-day-ref" class="text-xs text-muted truncate">Filipenses 1:1-11</p>
+          </div>
+          <div class="rounded-xl bg-cream border border-borderwarm p-3">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-muted">Etapa Atual</p>
+            <p id="overview-stage" class="text-base font-bold text-ink mt-0.5">1 / 9</p>
+            <p id="overview-stage-name" class="text-xs text-muted truncate">Filipenses</p>
+          </div>
+          <div class="rounded-xl bg-cream border border-borderwarm p-3">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-muted">Volume</p>
+            <p id="overview-volume" class="text-sm font-bold text-ink mt-0.5">Vol. 6</p>
+            <p id="overview-volume-name" class="text-xs text-muted truncate">Cartas da Prisão</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Leitura de Hoje -->
+      <div class="card-editorial p-5 sm:p-6 border-2 border-terracotta/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span id="today-day-label">Dia 1 de 285 • Etapa 1</span>
+          </span>
+          <span id="today-vol-pill" class="px-2.5 py-1 rounded-full bg-parchment text-ink text-xs font-semibold">
+            Vol. 6
+          </span>
+        </div>
+
+        <div>
+          <p id="today-reference" class="text-xs font-bold uppercase tracking-wider text-sage">
+            Filipenses 1:1-11
+          </p>
+          <h3 id="today-title" class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">
+            As razões de Paulo para a gratidão
+          </h3>
+          <p id="today-stage-meta" class="text-xs sm:text-sm text-muted mt-1">
+            Etapa 1: Filipenses • Vol. 6: Cartas da Prisão
+          </p>
+        </div>
+
+        <!-- Checklist diário de 3 passos -->
+        <div class="divide-y divide-borderwarm border-t border-b border-borderwarm">
+          <label class="py-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink">1. Texto bíblico</p>
+              <p id="today-step1-desc" class="text-xs text-muted mt-0.5">Leitura bíblica: Filipenses 1:1-11</p>
+            </div>
+            <input id="today-check-text" type="checkbox" class="step-check" onchange="toggleCurrentStep('text', this.checked)" />
+          </label>
+
+          <label class="py-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink">2. Comentário Paulo para Todos</p>
+              <p id="today-step2-desc" class="text-xs text-muted mt-0.5">Vol. 6: Cartas da Prisão</p>
+            </div>
+            <input id="today-check-book" type="checkbox" class="step-check" onchange="toggleCurrentStep('book', this.checked)" />
+          </label>
+
+          <label class="py-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink">3. Reflexão / Anotação</p>
+              <p class="text-xs text-muted mt-0.5">Registrar insights, oração e aplicação prática</p>
+            </div>
+            <input id="today-check-share" type="checkbox" class="step-check sage-check" onchange="toggleCurrentStep('share', this.checked)" />
+          </label>
+        </div>
+
+        <!-- Navegação entre dias -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-prev-day" onclick="navigateDay(-1)" class="px-3 py-2 rounded-xl border border-borderwarm bg-white text-xs sm:text-sm font-medium text-ink hover:bg-parchment transition cursor-pointer disabled:opacity-40">
+              ← Anterior
+            </button>
+            <button type="button" id="btn-next-day" onclick="navigateDay(1)" class="px-3 py-2 rounded-xl border border-borderwarm bg-white text-xs sm:text-sm font-medium text-ink hover:bg-parchment transition cursor-pointer disabled:opacity-40">
+              Próximo →
+            </button>
+          </div>
+          <button type="button" onclick="markCurrentDayComplete()" class="px-4 py-2 rounded-xl bg-sage text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            ✓ Concluir Dia
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumo das 9 Etapas -->
+      <div class="card-editorial p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-ink">Estante da Jornada (9 Etapas • 285 Dias)</h2>
+          <button type="button" onclick="switchTab('biblioteca')" class="text-xs font-semibold text-terracotta hover:underline cursor-pointer">
+            Ver todos →
+          </button>
+        </div>
+        <div id="journey-summary-list" class="divide-y divide-borderwarm"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: BIBLIOTECA -->
+    <section id="tab-biblioteca" class="tab-panel hidden fade-in space-y-4">
+      <div class="card-editorial p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-lg font-bold text-ink">Biblioteca (285 Dias)</h2>
+          <span id="library-count-label" class="text-xs text-muted font-medium">285 dias</span>
+        </div>
+
+        <input
+          id="library-search"
+          type="search"
+          oninput="setLibrarySearch(this.value)"
+          placeholder="Buscar por livro, referência ou dia (ex.: Filipenses, Dia 1, Romanos)..."
+          class="w-full rounded-xl border border-borderwarm bg-cream px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-terracotta"
+        />
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Volumes (7)</p>
+          <div id="volume-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Etapas (9)</p>
+          <div id="stage-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
+
+      <div id="library-days-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ABA 3: NOTAS -->
+    <section id="tab-notas" class="tab-panel hidden fade-in space-y-4">
+      <div class="card-editorial p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-ink">Caderno de Notas &amp; Oração</h2>
+          <p class="text-xs text-muted">Suas reflexões e aplicações ficam salvas neste aparelho.</p>
+        </div>
+
+        <form onsubmit="saveNewNote(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="note-stage-select" class="block text-xs font-semibold text-muted mb-1">Etapa / Dia</label>
+              <select id="note-stage-select" class="w-full rounded-xl border border-borderwarm bg-cream px-3 py-2 text-sm text-ink focus:outline-none focus:border-terracotta"></select>
+            </div>
+            <div>
+              <label for="note-type-select" class="block text-xs font-semibold text-muted mb-1">Categoria</label>
+              <select id="note-type-select" class="w-full rounded-xl border border-borderwarm bg-cream px-3 py-2 text-sm text-ink focus:outline-none focus:border-terracotta">
+                <option value="Insight">Insight</option>
+                <option value="Oração">Oração</option>
+                <option value="Reflexão">Reflexão</option>
+                <option value="Aplicação">Aplicação</option>
+              </select>
+            </div>
+          </div>
+
+          <textarea
+            id="note-content"
+            rows="3"
+            required
+            placeholder="Escreva sua reflexão de hoje..."
+            class="w-full rounded-xl border border-borderwarm bg-cream px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-terracotta resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition cursor-pointer">
+              + Salvar Nota
+            </button>
+            <button type="button" onclick="copyNotesText()" class="px-3.5 py-2 rounded-xl border border-borderwarm bg-white text-xs sm:text-sm font-medium text-ink hover:bg-parchment transition cursor-pointer">
+              Copiar tudo
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="notes-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ABA 4: CONFIGURAÇÕES -->
+    <section id="tab-configuracoes" class="tab-panel hidden fade-in space-y-4">
+      <!-- Perfil do Leitor -->
+      <div class="card-editorial p-5 sm:p-6 space-y-4">
+        <h2 class="font-serif text-lg font-bold text-ink">Perfil do Leitor</h2>
+        <p class="text-xs sm:text-sm text-muted">
+          Personalize o nome exibido no cabeçalho e nos arquivos de backup.
+        </p>
+
+        <form onsubmit="saveReaderName(event)" class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="flex items-center gap-3 flex-1">
+            <div id="settings-avatar-preview" class="w-12 h-12 rounded-full bg-terracotta text-white flex items-center justify-center text-sm font-bold ring-2 ring-parchment shrink-0">
+              MC
+            </div>
+            <div class="flex-1 min-w-0">
+              <label for="reader-name-input" class="block text-xs font-semibold text-muted mb-1">Nome do Leitor</label>
+              <input
+                id="reader-name-input"
+                type="text"
+                maxlength="40"
+                oninput="updateAvatarPreview(this.value)"
+                placeholder="Ex.: Maria Clara ou Luana"
+                class="w-full rounded-xl border border-borderwarm bg-cream px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-terracotta"
+              />
+            </div>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition cursor-pointer shrink-0">
+            Salvar Nome
+          </button>
+        </form>
+      </div>
+
+      <!-- Status do armazenamento e Backup JSON -->
+      <div class="card-editorial p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-lg font-bold text-ink">Armazenamento &amp; Backup</h2>
+          <span id="settings-storage-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-light text-sage">
+            localStorage ativo
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          O progresso fica salvo neste navegador. Use os botões abaixo para exportar ou restaurar uma cópia em JSON.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="exportBackupJSON()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition cursor-pointer">
+            Exportar Backup (JSON)
+          </button>
+          <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-borderwarm bg-white text-ink text-sm font-semibold hover:bg-parchment transition cursor-pointer">
+            Importar Backup (JSON)
+            <input type="file" accept="application/json,.json" class="hidden" onchange="importBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div class="card-editorial p-5 sm:p-6 space-y-3 border border-red-200 bg-red-50/40">
+        <h3 class="text-sm font-bold text-red-800">Resetar Progresso</h3>
+        <p class="text-xs sm:text-sm text-red-900/80">
+          Apaga todas as marcações, o streak e as notas salvas neste aparelho.
+        </p>
+        <button type="button" onclick="openResetModal()" class="px-4 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-sm font-semibold hover:bg-red-600 hover:text-white transition cursor-pointer">
+          Resetar Progresso
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR DINÂMICA FLUTUANTE (MOBILE) -->
+  <nav
+    aria-label="Navegação principal"
+    class="md:hidden fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md rounded-full bg-white/85 backdrop-blur-xl border border-[#E6DFD3]/90 shadow-xl shadow-stone-900/10 p-1.5 transition-all duration-300"
+    style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px));"
+  >
+    <div class="grid grid-cols-4 gap-1 items-center">
+      <button type="button" data-tab="progresso" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-medium transition-all duration-300 active:scale-95 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+        </svg>
+        <span class="leading-none">Progresso</span>
+      </button>
+
+      <button type="button" data-tab="biblioteca" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-medium transition-all duration-300 active:scale-95 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="leading-none">Biblioteca</span>
+      </button>
+
+      <button type="button" data-tab="notas" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-medium transition-all duration-300 active:scale-95 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        <span class="leading-none">Notas</span>
+      </button>
+
+      <button type="button" data-tab="configuracoes" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-medium transition-all duration-300 active:scale-95 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="leading-none">Config.</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE RESET -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card-editorial max-w-sm w-full p-6 space-y-4">
+      <h3 class="font-serif text-lg font-bold text-ink">Resetar todo o progresso?</h3>
+      <p class="text-sm text-muted">
+        Isso apagará todas as suas marcações, a sequência de dias e as notas salvas neste aparelho.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-borderwarm text-sm font-medium text-ink hover:bg-parchment cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700 cursor-pointer">
+          Sim, resetar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'desafio_leitura_biblica_paulo_285_v1';
+    const TOTAL_DAYS_TARGET = 285;
+
+    const VOLUMES = {
+      1: 'Vol. 1: Romanos 1–8',
+      2: 'Vol. 2: Romanos 9–16',
+      3: 'Vol. 3: 1 Coríntios',
+      4: 'Vol. 4: 2 Coríntios',
+      5: 'Vol. 5: Gálatas e Tessalonicenses',
+      6: 'Vol. 6: Cartas da Prisão',
+      7: 'Vol. 7: Cartas Pastorais'
+    };
+
+    // 9 Etapas temáticas (soma = 16+21+21+23+14+38+85+3+64 = 285 dias)
+    const STAGES = [
+      { id: 1, title: 'Filipenses', subtitle: 'O Alicerce', volumes: [6], total: 16 },
+      { id: 2, title: 'Gálatas', subtitle: 'A Liberdade', volumes: [5], total: 21 },
+      { id: 3, title: 'Efésios', subtitle: 'Comunidade & Posição', volumes: [6], total: 21 },
+      { id: 4, title: '1 & 2 Tessalonicenses', subtitle: 'O Discipulado', volumes: [5], total: 23 },
+      { id: 5, title: 'Colossenses', subtitle: 'Missão & Supremacia', volumes: [6], total: 14 },
+      { id: 6, title: '1 & 2 Timóteo e Tito', subtitle: 'A Maturidade', volumes: [7], total: 38 },
+      { id: 7, title: '1 & 2 Coríntios', subtitle: 'Cultura & Relacionamento', volumes: [3, 4], total: 85 },
+      { id: 8, title: 'Filemom', subtitle: 'Prática da Graça', volumes: [6], total: 3 },
+      { id: 9, title: 'Romanos', subtitle: 'O Cume Teológico', volumes: [1, 2], total: 64 }
+    ];
+
+    // Blocos compactos para gerar exatamente 285 dias sem truncamento
+    const PLAN_BLOCKS = [
+      { stageId: 1, vol: 6, book: 'Filipenses', count: 16, firstRef: 'Filipenses 1:1-11', firstTitle: 'As razões de Paulo para a gratidão' },
+      { stageId: 2, vol: 5, book: 'Gálatas', count: 21, firstRef: 'Gálatas 1:1-9', firstTitle: 'O sofrimento de Paulo em relação aos gálatas' },
+      { stageId: 3, vol: 6, book: 'Efésios', count: 21, firstRef: 'Efésios 1:1-3', firstTitle: 'Bênçãos ao Deus soberano!' },
+      { stageId: 4, vol: 5, book: '1 Tessalonicenses', count: 14, firstRef: '1 Tessalonicenses 1:1-5', firstTitle: 'O evangelho chega a Tessalônica' },
+      { stageId: 4, vol: 5, book: '2 Tessalonicenses', count: 9, firstRef: '2 Tessalonicenses 1:1-7a', firstTitle: 'Saudações e gratidão' },
+      { stageId: 5, vol: 6, book: 'Colossenses', count: 14, firstRef: 'Colossenses 1:1-8', firstTitle: 'Graças pela obra do Evangelho' },
+      { stageId: 6, vol: 7, book: '1 Timóteo', count: 19, firstRef: '1 Timóteo 1:1-7', firstTitle: 'Ensino verdadeiro sobre a verdade' },
+      { stageId: 6, vol: 7, book: '2 Timóteo', count: 12, firstRef: '2 Timóteo 1:1-7', firstTitle: 'Reacenda o dom!' },
+      { stageId: 6, vol: 7, book: 'Tito', count: 7, firstRef: 'Tito 1:1-4', firstTitle: 'O plano de Deus revelado' },
+      { stageId: 7, vol: 3, book: '1 Coríntios', count: 51, firstRef: '1 Coríntios 1:1-9', firstTitle: 'Agradecido pela graça de Deus' },
+      { stageId: 7, vol: 4, book: '2 Coríntios', count: 34, firstRef: '2 Coríntios 1:1-7', firstTitle: 'O Deus de todo-conforto' },
+      { stageId: 8, vol: 6, book: 'Filemom', count: 3, firstRef: 'Filemom 1-7', firstTitle: 'Saudações' },
+      { stageId: 9, vol: 1, book: 'Romanos 1–8', count: 37, firstRef: 'Romanos 1:1-7', firstTitle: 'Boas-novas sobre o novo Rei' },
+      { stageId: 9, vol: 2, book: 'Romanos 9–16', count: 27, firstRef: 'Romanos 9:1-5', firstTitle: 'Os privilégios e a tragédia de Israel' }
+    ];
+
+    const READING_DAYS = [];
+    PLAN_BLOCKS.forEach((block) => {
+      const stage = STAGES.find((s) => s.id === block.stageId);
+      for (let i = 1; i <= block.count; i++) {
+        const dayNumber = READING_DAYS.length + 1;
+        READING_DAYS.push({
+          id: 'day-' + dayNumber,
+          dayNumber,
+          stageId: block.stageId,
+          stageTitle: stage.title,
+          stageSubtitle: stage.subtitle,
+          vol: block.vol,
+          volumeLabel: VOLUMES[block.vol],
+          book: block.book,
+          ref: i === 1 ? block.firstRef : block.book + ' • Seção ' + i + '/' + block.count,
+          title: i === 1 ? block.firstTitle : 'Estudo guiado — ' + block.book + ' (Parte ' + i + ')'
+        });
+      }
+    });
+
+    // Validação garantida: 285 dias
+    const TOTAL_DAYS = READING_DAYS.length;
+
+    let memoryStorageFallback = null;
+    let storageAvailable = true;
+
+    function detectStorageAvailability() {
+      try {
+        const testKey = '__dlb_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+      updateStorageIndicators();
+    }
+
+    function updateStorageIndicators() {
+      const badge = document.getElementById('storage-status-badge');
+      const dot = document.getElementById('storage-status-dot');
+      const text = document.getElementById('storage-status-text');
+      const banner = document.getElementById('storage-warning-banner');
+      const pill = document.getElementById('settings-storage-pill');
+
+      if (storageAvailable) {
+        if (badge) badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-sage-light border border-sage/30 text-sage text-[11px] font-semibold';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-sage';
+        if (text) text.textContent = 'Salvo local';
+        if (banner) banner.classList.add('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-light text-sage';
+          pill.textContent = 'localStorage ativo';
+        }
+      } else {
+        if (badge) badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-semibold';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-600';
+        if (text) text.textContent = 'Bloqueado';
+        if (banner) banner.classList.remove('hidden');
+        if (pill) {
+          pill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900';
+          pill.textContent = 'Bloqueado / Isolado';
+        }
+      }
+    }
+
+    function createEmptyState() {
+      return {
+        readerName: 'Maria Clara',
+        currentDayIndex: 0,
+        progress: {},
+        notes: [],
+        streak: { count: 0, lastDate: null }
+      };
+    }
+
+    function getInitials(name) {
+      const cleaned = (name || '').trim().replace(/\s+/g, ' ');
+      if (!cleaned) return 'MC';
+      const parts = cleaned.split(' ').filter(Boolean);
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
+    function slugifyName(name) {
+      return (name || 'leitor')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'leitor';
+    }
+
+    function loadState() {
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+        raw = memoryStorageFallback;
+      }
+      if (!raw) return createEmptyState();
+      try {
+        const parsed = JSON.parse(raw);
+        return {
+          readerName: typeof parsed.readerName === 'string' && parsed.readerName.trim() ? parsed.readerName.trim() : 'Maria Clara',
+          currentDayIndex: Number.isInteger(parsed.currentDayIndex) ? Math.max(0, Math.min(TOTAL_DAYS - 1, parsed.currentDayIndex)) : 0,
+          progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          streak: parsed.streak || { count: 0, lastDate: null }
+        };
+      } catch (e) {
+        return createEmptyState();
+      }
+    }
+
+    function saveState() {
+      const serialized = JSON.stringify(state);
+      memoryStorageFallback = serialized;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+      updateStorageIndicators();
+    }
+
+    let state = loadState();
+    let activeTab = 'progresso';
+    let libraryVolumeFilter = 'Todos';
+    let libraryStageFilter = 'Todas';
+    let librarySearchQuery = '';
+
+    function getDayProgress(dayId) {
+      const p = state.progress[dayId];
+      if (!p) return { text: false, book: false, share: false };
+      return { text: Boolean(p.text), book: Boolean(p.book), share: Boolean(p.share) };
+    }
+
+    function isDayComplete(dayId) {
+      const p = getDayProgress(dayId);
+      return p.text && p.book && p.share;
+    }
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function touchStreak() {
+      const today = getTodayISO();
+      if (state.streak.lastDate === today) return;
+      if (!state.streak.lastDate) {
+        state.streak.count = 1;
+        state.streak.lastDate = today;
+        return;
+      }
+      const prev = new Date(state.streak.lastDate + 'T00:00:00');
+      const curr = new Date(today + 'T00:00:00');
+      const diff = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+      if (diff === 1) state.streak.count += 1;
+      else if (diff > 1) state.streak.count = 1;
+      state.streak.lastDate = today;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta text-white transition cursor-pointer'
+          : 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-muted hover:bg-parchment hover:text-ink transition cursor-pointer';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-semibold bg-terracotta text-white shadow-md shadow-terracotta/25 scale-[1.03] transition-all duration-300 active:scale-95 cursor-pointer'
+          : 'mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-full text-[11px] font-medium text-muted hover:text-ink hover:bg-parchment/70 transition-all duration-300 active:scale-95 cursor-pointer';
+      });
+
+      if (tabName === 'biblioteca') renderLibrary();
+      if (tabName === 'notas') renderNotes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAvatarPreview(name) {
+      const el = document.getElementById('settings-avatar-preview');
+      if (el) el.textContent = getInitials(name);
+    }
+
+    function saveReaderName(event) {
+      event.preventDefault();
+      const input = document.getElementById('reader-name-input');
+      const val = (input.value || '').trim();
+      if (!val) {
+        showToast('Digite um nome válido.');
+        return;
+      }
+      state.readerName = val;
+      saveState();
+      renderAll();
+      showToast('Nome atualizado para ' + val + '!');
+    }
+
+    function toggleCurrentStep(step, checked) {
+      const day = READING_DAYS[state.currentDayIndex];
+      const curr = getDayProgress(day.id);
+      curr[step] = checked;
+      state.progress[day.id] = curr;
+      if (checked) touchStreak();
+      saveState();
+      renderAll();
+    }
+
+    function toggleDayComplete(dayId, checked) {
+      state.progress[dayId] = { text: checked, book: checked, share: checked };
+      if (checked) touchStreak();
+      saveState();
+      renderAll();
+    }
+
+    function navigateDay(delta) {
+      const next = state.currentDayIndex + delta;
+      if (next >= 0 && next < TOTAL_DAYS) {
+        state.currentDayIndex = next;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function markCurrentDayComplete() {
+      const day = READING_DAYS[state.currentDayIndex];
+      state.progress[day.id] = { text: true, book: true, share: true };
+      touchStreak();
+      if (state.currentDayIndex < TOTAL_DAYS - 1) {
+        state.currentDayIndex += 1;
+        showToast('Dia ' + day.dayNumber + ' concluído! Avançando para o Dia ' + READING_DAYS[state.currentDayIndex].dayNumber + '.');
+      } else {
+        showToast('Parabéns! Você concluiu todos os 285 dias!');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function openStageInLibrary(stageId) {
+      libraryStageFilter = String(stageId);
+      libraryVolumeFilter = 'Todos';
+      switchTab('biblioteca');
+    }
+
+    function selectDayAsToday(dayId) {
+      const idx = READING_DAYS.findIndex((d) => d.id === dayId);
+      if (idx >= 0) {
+        state.currentDayIndex = idx;
+        saveState();
+        switchTab('progresso');
+      }
+    }
+
+    function setVolumeFilter(vol) {
+      libraryVolumeFilter = vol;
+      renderLibrary();
+    }
+
+    function setStageFilter(stage) {
+      libraryStageFilter = stage;
+      renderLibrary();
+    }
+
+    function setLibrarySearch(val) {
+      librarySearchQuery = (val || '').trim().toLowerCase();
+      renderLibrary();
+    }
+
+    function renderAll() {
+      const completed = READING_DAYS.filter((d) => isDayComplete(d.id)).length;
+      const pct = Math.round((completed / TOTAL_DAYS) * 100);
+      const curr = READING_DAYS[state.currentDayIndex] || READING_DAYS[0];
+      const currStage = STAGES.find((s) => s.id === curr.stageId) || STAGES[0];
+      const currProg = getDayProgress(curr.id);
+      const name = state.readerName || 'Maria Clara';
+
+      document.getElementById('streak-count').textContent = state.streak.count === 1 ? '1 dia' : state.streak.count + ' dias';
+      document.getElementById('profile-avatar').textContent = getInitials(name);
+      document.getElementById('profile-name').textContent = name;
+      document.getElementById('profile-subtitle').textContent = completed + ' de ' + TOTAL_DAYS + ' dias concluídos';
+
+      const nameInput = document.getElementById('reader-name-input');
+      if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
+      updateAvatarPreview(name);
+
+      document.getElementById('overview-days-label').textContent = completed + ' de ' + TOTAL_DAYS + ' dias';
+      document.getElementById('overview-percent').textContent = pct + '%';
+      document.getElementById('overview-bar').style.width = pct + '%';
+      document.getElementById('overview-status-text').textContent = pct === 100 ? 'Concluído!' : pct === 0 ? 'Início da jornada' : 'Em andamento';
+      document.getElementById('overview-day').textContent = curr.dayNumber + ' / ' + TOTAL_DAYS;
+      document.getElementById('overview-day-ref').textContent = curr.ref;
+      document.getElementById('overview-stage').textContent = currStage.id + ' / 9';
+      document.getElementById('overview-stage-name').textContent = currStage.title;
+      document.getElementById('overview-volume').textContent = 'Vol. ' + curr.vol;
+      document.getElementById('overview-volume-name').textContent = VOLUMES[curr.vol].replace(/^Vol\.\s*\d+:\s*/, '');
+
+      document.getElementById('today-day-label').textContent = 'Dia ' + curr.dayNumber + ' de ' + TOTAL_DAYS + ' • Etapa ' + currStage.id;
+      document.getElementById('today-vol-pill').textContent = 'Vol. ' + curr.vol;
+      document.getElementById('today-reference').textContent = curr.ref;
+      document.getElementById('today-title').textContent = curr.title;
+      document.getElementById('today-stage-meta').textContent = 'Etapa ' + currStage.id + ': ' + currStage.title + ' • ' + curr.volumeLabel;
+      document.getElementById('today-step1-desc').textContent = 'Leitura bíblica: ' + curr.ref;
+      document.getElementById('today-step2-desc').textContent = curr.volumeLabel;
+
+      document.getElementById('today-check-text').checked = currProg.text;
+      document.getElementById('today-check-book').checked = currProg.book;
+      document.getElementById('today-check-share').checked = currProg.share;
+      document.getElementById('btn-prev-day').disabled = state.currentDayIndex === 0;
+      document.getElementById('btn-next-day').disabled = state.currentDayIndex >= TOTAL_DAYS - 1;
+
+      renderJourneySummary();
+      if (activeTab === 'biblioteca') renderLibrary();
+      if (activeTab === 'notas') renderNotes();
+    }
+
+    function renderJourneySummary() {
+      const container = document.getElementById('journey-summary-list');
+      container.innerHTML = STAGES.map((stage) => {
+        const days = READING_DAYS.filter((d) => d.stageId === stage.id);
+        const done = days.filter((d) => isDayComplete(d.id)).length;
+        const pct = Math.round((done / days.length) * 100);
+        return `
+          <button type="button" onclick="openStageInLibrary(${stage.id})" class="w-full py-3 flex items-center justify-between gap-3 text-left hover:bg-cream/60 rounded-xl px-2 -mx-2 transition cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-parchment text-ink font-bold text-xs flex items-center justify-center shrink-0">${stage.id}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-ink truncate">${escapeHtml(stage.title)}</p>
+                <p class="text-xs text-muted truncate">${stage.volumes.map((v) => 'Vol. ' + v).join(' / ')} • ${done}/${days.length} dias</p>
+              </div>
+            </div>
+            <div class="w-16 h-1.5 bg-parchment rounded-full overflow-hidden shrink-0">
+              <div class="h-full ${pct === 100 ? 'bg-sage' : 'bg-terracotta'}" style="width: ${pct}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLibrary() {
+      document.getElementById('volume-filters').innerHTML = ['Todos', '1', '2', '3', '4', '5', '6', '7'].map((v) => {
+        const active = libraryVolumeFilter === v;
+        return `<button type="button" onclick="setVolumeFilter('${v}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${active ? 'bg-ink text-white' : 'bg-parchment text-ink'}">${v === 'Todos' ? 'Todos' : 'Vol. ' + v}</button>`;
+      }).join('');
+
+      document.getElementById('stage-filters').innerHTML = ['Todas', ...STAGES.map((s) => String(s.id))].map((s) => {
+        const active = libraryStageFilter === s;
+        return `<button type="button" onclick="setStageFilter('${s}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${active ? 'bg-sage text-white' : 'bg-parchment text-ink'}">${s === 'Todas' ? 'Todas' : 'Etapa ' + s}</button>`;
+      }).join('');
+
+      const filtered = READING_DAYS.filter((d) => {
+        const matchVol = libraryVolumeFilter === 'Todos' || String(d.vol) === libraryVolumeFilter;
+        const matchStage = libraryStageFilter === 'Todas' || String(d.stageId) === libraryStageFilter;
+        const matchSearch = !librarySearchQuery ||
+          d.ref.toLowerCase().includes(librarySearchQuery) ||
+          d.book.toLowerCase().includes(librarySearchQuery) ||
+          d.stageTitle.toLowerCase().includes(librarySearchQuery) ||
+          ('dia ' + d.dayNumber).includes(librarySearchQuery);
+        return matchVol && matchStage && matchSearch;
+      });
+
+      document.getElementById('library-count-label').textContent = filtered.length + ' dias';
+      document.getElementById('library-days-list').innerHTML = filtered.slice(0, 60).map((d) => {
+        const done = isDayComplete(d.id);
+        return `
+          <div class="card-editorial px-3.5 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" class="step-check sage-check w-5 h-5" ${done ? 'checked' : ''} onchange="toggleDayComplete('${d.id}', this.checked)" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-terracotta">Dia ${d.dayNumber} • ${escapeHtml(d.ref)}</p>
+                <p class="text-sm font-semibold text-ink truncate">${escapeHtml(d.title)}</p>
+                <p class="text-[11px] text-muted truncate">Etapa ${d.stageId}: ${escapeHtml(d.stageTitle)} • Vol. ${d.vol}</p>
+              </div>
+            </div>
+            <button type="button" onclick="selectDayAsToday('${d.id}')" class="text-xs font-semibold text-terracotta hover:underline shrink-0 cursor-pointer">
+              Focar
+            </button>
+          </div>
+        `;
+      }).join('') + (filtered.length > 60 ? `<p class="text-center text-xs text-muted py-2">Exibindo os primeiros 60 de ${filtered.length} dias. Use a busca ou os filtros de etapa para navegar.</p>` : '');
+    }
+
+    function populateNoteStageSelect() {
+      const sel = document.getElementById('note-stage-select');
+      sel.innerHTML = '<option value="0">Dia de hoje</option>' +
+        STAGES.map((s) => `<option value="${s.id}">Etapa ${s.id}: ${escapeHtml(s.title)}</option>`).join('');
+    }
+
+    function saveNewNote(event) {
+      event.preventDefault();
+      const stageId = Number(document.getElementById('note-stage-select').value);
+      const type = document.getElementById('note-type-select').value;
+      const contentEl = document.getElementById('note-content');
+      const content = contentEl.value.trim();
+      if (!content) return;
+
+      const stage = STAGES.find((s) => s.id === stageId);
+      const currDay = READING_DAYS[state.currentDayIndex];
+      state.notes.unshift({
+        id: String(Date.now()),
+        stageLabel: stage ? 'Etapa ' + stage.id + ': ' + stage.title : 'Dia ' + currDay.dayNumber + ' (' + currDay.ref + ')',
+        type,
+        content,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      contentEl.value = '';
+      touchStreak();
+      saveState();
+      renderNotes();
+      showToast('Nota salva!');
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter((n) => n.id !== id);
+      saveState();
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const el = document.getElementById('notes-list');
+      if (state.notes.length === 0) {
+        el.innerHTML = '<div class="card-editorial p-6 text-center text-sm text-muted">Nenhuma anotação ainda.</div>';
+        return;
+      }
+      el.innerHTML = state.notes.map((n) => `
+        <div class="card-editorial p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-[#FBECE5] text-terracotta text-[11px] font-semibold">${escapeHtml(n.type)}</span>
+              <span class="text-xs font-semibold text-ink">${escapeHtml(n.stageLabel)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-muted">${escapeHtml(n.date)}</span>
+              <button type="button" onclick="deleteNote('${n.id}')" class="text-xs text-muted hover:text-red-600 cursor-pointer">Excluir</button>
+            </div>
+          </div>
+          <p class="text-sm text-ink whitespace-pre-wrap">${escapeHtml(n.content)}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyNotesText() {
+      if (state.notes.length === 0) {
+        showToast('Nenhuma nota para copiar.');
+        return;
+      }
+      const header = 'Caderno de Notas — ' + (state.readerName || 'Maria Clara') + ' (Plano ' + TOTAL_DAYS + ' dias)\n\n';
+      const text = header + state.notes.map((n) => '[' + n.date + '] ' + n.stageLabel + ' (' + n.type + ')\n' + n.content).join('\n\n---\n\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Notas copiadas!');
+      } catch (e) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportBackupJSON() {
+      const slug = slugifyName(state.readerName || 'Maria Clara');
+      const payload = {
+        readerName: state.readerName || 'Maria Clara',
+        planDays: TOTAL_DAYS_TARGET,
+        currentDayIndex: state.currentDayIndex,
+        progress: state.progress,
+        notes: state.notes,
+        streak: state.streak,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup_' + slug + '_285dias.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup exportado!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = {
+            readerName: typeof parsed.readerName === 'string' && parsed.readerName.trim() ? parsed.readerName.trim() : state.readerName,
+            currentDayIndex: Number.isInteger(parsed.currentDayIndex) ? Math.max(0, Math.min(TOTAL_DAYS - 1, parsed.currentDayIndex)) : 0,
+            progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
+            notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+            streak: parsed.streak || { count: 0, lastDate: null }
+          };
+          saveState();
+          renderAll();
+          showToast('Backup importado!');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state = createEmptyState();
+      saveState();
+      closeResetModal();
+      renderAll();
+      switchTab('progresso');
+      showToast('Progresso resetado.');
+    }
+
+    document.querySelectorAll('.nav-tab-btn, .mobile-nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    detectStorageAvailability();
+    populateNoteStageSelect();
+    switchTab('progresso');
+    renderAll();
+  </script>
+</body>
+</html>

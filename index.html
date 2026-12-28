@@ -393,7 +393,7 @@
                 type="text"
                 maxlength="40"
                 oninput="updateAvatarPreview(this.value)"
-                placeholder="Ex.: Maria Clara ou Luana"
+                placeholder=""
                 class="w-full rounded-xl border border-borderwarm bg-cream px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-terracotta"
               />
             </div>
@@ -612,7 +612,7 @@
 
     function createEmptyState() {
       return {
-        readerName: 'Maria Clara',
+        readerName: '',
         currentDayIndex: 0,
         progress: {},
         notes: [],
@@ -650,7 +650,7 @@
       try {
         const parsed = JSON.parse(raw);
         return {
-          readerName: typeof parsed.readerName === 'string' && parsed.readerName.trim() ? parsed.readerName.trim() : 'Maria Clara',
+          readerName: typeof parsed.readerName === 'string' && parsed.readerName.trim() ? parsed.readerName.trim() : '',
           currentDayIndex: Number.isInteger(parsed.currentDayIndex) ? Math.max(0, Math.min(TOTAL_DAYS - 1, parsed.currentDayIndex)) : 0,
           progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
@@ -847,7 +847,7 @@
       const curr = READING_DAYS[state.currentDayIndex] || READING_DAYS[0];
       const currStage = STAGES.find((s) => s.id === curr.stageId) || STAGES[0];
       const currProg = getDayProgress(curr.id);
-      const name = state.readerName || 'Maria Clara';
+      const name = state.readerName || '';
 
       document.getElementById('streak-count').textContent = state.streak.count === 1 ? '1 dia' : state.streak.count + ' dias';
       document.getElementById('profile-avatar').textContent = getInitials(name);
@@ -1018,7 +1018,7 @@
         showToast('Nenhuma nota para copiar.');
         return;
       }
-      const header = 'Caderno de Notas — ' + (state.readerName || 'Maria Clara') + ' (Plano ' + TOTAL_DAYS + ' dias)\n\n';
+      const header = 'Caderno de Notas — ' + (state.readerName || 'Leitor') + ' (Plano ' + TOTAL_DAYS + ' dias)\n\n';
       const text = header + state.notes.map((n) => '[' + n.date + '] ' + n.stageLabel + ' (' + n.type + ')\n' + n.content).join('\n\n---\n\n');
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1036,9 +1036,9 @@
     }
 
     function exportBackupJSON() {
-      const slug = slugifyName(state.readerName || 'Maria Clara');
+      const slug = slugifyName(state.readerName || 'Leitor');
       const payload = {
-        readerName: state.readerName || 'Maria Clara',
+        readerName: state.readerName || '',
         planDays: TOTAL_DAYS_TARGET,
         currentDayIndex: state.currentDayIndex,
         progress: state.progress,

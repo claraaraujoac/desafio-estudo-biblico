@@ -1,0 +1,15 @@
+{
+  "name": "Desafio Estudo Bíblico",
+  "short_name": "Estudo Bíblico",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c1d28",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
